@@ -1,0 +1,1 @@
+{ "index": { "fields": ["docType", "productDid"] }, "ddoc": "idxProduct", "name": "idxProduct", "type": "json" }
