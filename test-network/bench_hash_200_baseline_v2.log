@@ -1,0 +1,5 @@
+Modo=hash N=200 tempo_total=429.360s throughput=.46 tx/s
+latência média=2142.1 ms
+p95=2180 ms
+CSV: results_hash_1797337407.csv
+origem=results_hash_1797337407.csv commit=76ba90c

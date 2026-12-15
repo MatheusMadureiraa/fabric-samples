@@ -1,0 +1,7 @@
+Modo=merkle eventos=4007 lotes=21 tamanho_lote=200 tempo_total=68.240s throughput=58.71 eventos/s transacoes=.30 tx/s
+Armazenamento: off-chain=5246643 bytes; valores do ledger=5659 bytes
+Lotes e provas off-chain: ./merkle-batches
+latência média=2140.48 ms
+p95=2170 ms
+CSV: results_merkle_1797341254.csv
+origem=results_merkle_1797341254.csv commit=76ba90c

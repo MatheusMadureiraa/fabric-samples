@@ -1,0 +1,5 @@
+Modo=full N=200 tempo_total=431.380s throughput=.46 tx/s
+latência média=2152.15 ms
+p95=2230 ms
+CSV: results_full_1797337812.csv
+origem=results_full_1797337812.csv commit=76ba90c
