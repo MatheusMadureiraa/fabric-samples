@@ -33,7 +33,8 @@ function buildBatch(batchId, events, start, end) {
     const level = levels[levels.length - 1];
     const parents = [];
     for (let i = 0; i < level.length; i += 2) {
-      parents.push(hashPair(level[i], level[i + 1] || level[i]));
+      // RFC 6962: nó ímpar sobe sem ser duplicado (evita root([a,b,c]) == root([a,b,c,c]))
+      parents.push(i + 1 < level.length ? hashPair(level[i], level[i + 1]) : level[i]);
     }
     levels.push(parents);
   }
@@ -44,10 +45,12 @@ function buildBatch(batchId, events, start, end) {
     for (let levelIndex = 0; levelIndex < levels.length - 1; levelIndex += 1) {
       const level = levels[levelIndex];
       const siblingIndex = index ^ 1;
-      proof.push({
-        side: siblingIndex < index ? 'left' : 'right',
-        hash: level[siblingIndex] || level[index],
-      });
+      if (siblingIndex < level.length) {
+        proof.push({
+          side: siblingIndex < index ? 'left' : 'right',
+          hash: level[siblingIndex],
+        });
+      } // sem irmão: o nó foi promovido, nenhum passo na prova
       index = Math.floor(index / 2);
     }
     return { event, proof };

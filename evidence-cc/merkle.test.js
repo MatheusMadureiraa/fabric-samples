@@ -37,3 +37,17 @@ test('rejects altered events and empty batches', () => {
     /pelo menos um evento/,
   );
 });
+
+
+test('regression: odd batch is not equivalent to batch with last event duplicated (CVE-2012-2459 class)', () => {
+  const w = ['2026-01-01T00:00:00Z', '2026-01-01T00:00:05Z'];
+  for (const n of [3, 5, 7]) {
+    const events = Array.from({ length: n }, (_, i) => ({ id: i }));
+    const dup = [...events, events[n - 1]];
+    const a = buildBatch('odd', events, ...w);
+    const b = buildBatch('dup', dup, ...w);
+    assert.notEqual(a.root, b.root);
+    const ghost = b.items[n];
+    assert.equal(verifyProof(ghost.event, ghost.proof, a.root), false);
+  }
+});
