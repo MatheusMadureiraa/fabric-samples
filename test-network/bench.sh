@@ -35,7 +35,7 @@ case $MODE in
   *) echo "Modo inválido: $MODE (use full, hash, merkle, verify ou verify-merkle)" >&2; exit 1 ;;
 esac
 echo "i,latency_ms" > "$OUT"
-MERKLE_TOOL="../../evidence-cc/merkle.js"
+MERKLE_TOOL="../evidence-cc/merkle.js"
 
 invoke() {
   peer chaincode invoke -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com \
